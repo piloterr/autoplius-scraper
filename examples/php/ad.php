@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php ad.php
 
 $params = http_build_query([
-    'query' => 'https://en.autoplius.lt/ads/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-33431326.html',
+    'query' => 'https://en.autoplius.lt/ads/volvo-v90-2-0-l-wagon-2017-diesel-33438794.html',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/autoplius/ad?' . $params);

@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("toyota");
+    "query=" + Uri.EscapeDataString("volvo v90");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/autoplius/search?" + query);
 var body = await response.Content.ReadAsStringAsync();

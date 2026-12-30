@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://en.autoplius.lt/ads/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-33431326.html")
+	params.Set("query", "https://en.autoplius.lt/ads/volvo-v90-2-0-l-wagon-2017-diesel-33438794.html")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/autoplius/ad?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

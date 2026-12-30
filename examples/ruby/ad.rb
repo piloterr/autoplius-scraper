@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/autoplius/ad")
-uri.query = URI.encode_www_form('query' => 'https://en.autoplius.lt/ads/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-33431326.html')
+uri.query = URI.encode_www_form('query' => 'https://en.autoplius.lt/ads/volvo-v90-2-0-l-wagon-2017-diesel-33438794.html')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

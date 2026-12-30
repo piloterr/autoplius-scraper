@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://en.autoplius.lt/ads/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-33431326.html");
+    "query=" + Uri.EscapeDataString("https://en.autoplius.lt/ads/volvo-v90-2-0-l-wagon-2017-diesel-33438794.html");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/autoplius/ad?" + query);
 var body = await response.Content.ReadAsStringAsync();

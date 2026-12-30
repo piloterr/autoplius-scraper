@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Autoplius Scraper API by Piloterr – scrape Autoplius data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autoplius-scraper"><img src="images/banner.png" alt="Autoplius Scraper API by Piloterr – scrape Autoplius data as JSON" width="100%"></a>
 </p>
 
 # Autoplius Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autoplius-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Autoplius Scraper API** lets you extract public data from Autoplius as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Autoplius Ad API** — Read one Autoplius car ad, including its price, mileage, engine, place, description, and photos.
-- **Autoplius Search API** — List used cars on Autoplius from a keyword or a listing URL, with price, year, mileage, and place.
+- **Autoplius Ad API** — Read one Autoplius car ad from its URL: price, year, mileage, engine, gearbox, location, description, photos and the full table of specifications.
+- **Autoplius Search API** — Search used cars on Autoplius by keyword or results page URL and get each offer with price, year, mileage, fuel, gearbox, town and ad link.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Autoplius Ad API](#autoplius-ad-api) | `/v2/autoplius/ad` | 100 | Read one Autoplius car ad, including its price, mileage, engine, place, description, and photos. |
-| [Autoplius Search API](#autoplius-search-api) | `/v2/autoplius/search` | 100 | List used cars on Autoplius from a keyword or a listing URL, with price, year, mileage, and place. |
+| [Autoplius Ad API](#autoplius-ad-api) | `/v2/autoplius/ad` | 100 | Read one Autoplius car ad from its URL |
+| [Autoplius Search API](#autoplius-search-api) | `/v2/autoplius/search` | 100 | Search used cars on Autoplius by keyword or results page URL and get each offer with price, year, mileage, fuel, gearbox, town and ad link. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autoplius-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Autoplius Ad API
 
-Read one Autoplius car ad, including its price, mileage, engine, place, description, and photos.
+Read one Autoplius car ad from its URL: price, year, mileage, engine, gearbox, location, description, photos and the full table of specifications.
 
 `GET | POST https://api.piloterr.com/v2/autoplius/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Autoplius car ad, including its price, mileage, engine, place, descript
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Car ad URL ending in .html. |
+| `query` | string | ✅ | Full URL of a car ad on autoplius.lt, ending with the ad number and .html. Results pages and keywords are rejected. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/autoplius/ad",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://en.autoplius.lt/ads/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-33431326.html",
+        "query": "https://en.autoplius.lt/ads/volvo-v90-2-0-l-wagon-2017-diesel-33438794.html",
     },
     timeout=120,
 )
@@ -91,7 +91,7 @@ type AutopliusAd = {
   doors?: string;
   image?: string;
   price?: number;
-  seats?: string;
+  seats?: unknown;
   engine?: string;
   images?: string[];
   gearbox?: string;
@@ -101,7 +101,7 @@ type AutopliusAd = {
     name?: string;
     value?: string;
   }[];
-  drivetrain?: string;
+  drivetrain?: unknown;
   mileage_km?: number;
   description?: string;
   price_display?: string;
@@ -109,7 +109,7 @@ type AutopliusAd = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://en.autoplius.lt/ads/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-33431326.html",
+  "query": "https://en.autoplius.lt/ads/volvo-v90-2-0-l-wagon-2017-diesel-33438794.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/autoplius/ad?${params}`, {
@@ -130,7 +130,7 @@ POST https://api.piloterr.com/v2/autoplius/ad
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://en.autoplius.lt/ads/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-33431326.html"}
+{"query": "https://en.autoplius.lt/ads/volvo-v90-2-0-l-wagon-2017-diesel-33438794.html"}
 ```
 </details>
 
@@ -140,39 +140,39 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "33431326",
-  "url": "https://en.autoplius.lt/ads/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-33431326.html",
-  "fuel": "Petrol / electricity",
-  "name": "Toyota C-HR",
-  "year": 2018,
-  "color": "Blue",
+  "id": "33438794",
+  "url": "https://en.autoplius.lt/ads/volvo-v90-2-0-l-wagon-2017-diesel-33438794.html",
+  "fuel": "Diesel",
+  "name": "Volvo V90",
+  "year": 2017,
+  "color": "Black",
   "doors": "4/5",
-  "image": "https://autoplius-img.dgn.lt/ann_3_429223160/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-0.jpg",
-  "price": 15800,
-  "seats": "5",
-  "engine": "1798 cm³, 122 HP (90kW)",
+  "image": "https://autoplius-img.dgn.lt/ann_3_429974514/volvo-v90-2-0-l-wagon-2017-diesel-0.jpg",
+  "price": 10499,
+  "seats": null,
+  "engine": "1969 cm³, 150 HP (110kW)",
   "images": [
-    "https://autoplius-img.dgn.lt/ann_3_429223160/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-0.jpg",
-    "https://autoplius-img.dgn.lt/ann_3_428541820/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-1.jpg"
+    "https://autoplius-img.dgn.lt/ann_3_429974514/volvo-v90-2-0-l-wagon-2017-diesel-0.jpg",
+    "https://autoplius-img.dgn.lt/ann_3_429993416/volvo-v90-2-0-l-wagon-2017-diesel-1.jpg"
   ],
   "gearbox": "Automatic",
-  "location": "Vilnius, Lithuania",
-  "body_type": "Off-road / Crossover",
+  "location": "Marijampolė, Lithuania",
+  "body_type": "Wagon",
   "attributes": [
     {
       "name": "First registration",
-      "value": "2018-11"
+      "value": "2017-10"
     },
     {
       "name": "Mileage",
-      "value": "118 000 km"
+      "value": "261 500 km"
     }
   ],
-  "drivetrain": "Front wheel drive (FWD)",
-  "mileage_km": 118000,
-  "description": "Toyota C-HR Hybrid 2018-09\n* Black Edition trim.\n* Imported from Germany.\n* Very beautiful and well-maintained car.",
-  "price_display": "15 800 €",
-  "first_registration": "2018-11"
+  "drivetrain": null,
+  "mileage_km": 261500,
+  "description": "VOLVO V90 2.0D GEARTRONIC\nRich equipment – comfortable journeys.\nTechnically everything works flawlessly.\nNot driven in Lithuania.\nEngine…",
+  "price_display": "10 499 €",
+  "first_registration": "2017-10"
 }
 ```
 
@@ -180,33 +180,33 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `fuel` | string |  |
-| `name` | string |  |
-| `year` | integer |  |
-| `color` | string |  |
-| `doors` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `seats` | string |  |
-| `engine` | string |  |
-| `images` | string[] |  |
-| `gearbox` | string |  |
-| `location` | string |  |
-| `body_type` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Autoplius ad number. |
+| `url` | string | Canonical URL of the ad. |
+| `fuel` | string | Fuel type. |
+| `name` | string | Make and model shown in the ad title. |
+| `year` | integer | Year of the car. |
+| `color` | string | Body colour. |
+| `doors` | string | Number of doors, as written by the site. |
+| `image` | string | URL of the first photo. |
+| `price` | integer | Asking price in euros. |
+| `seats` | null | Number of seats, or null when not shown. |
+| `engine` | string | Displacement and power. |
+| `images` | string[] | Image URLs found on the ad page. |
+| `gearbox` | string | Gearbox type. |
+| `location` | string | Town and country of the car. |
+| `body_type` | string | Body style, such as Wagon. |
+| `attributes[]` | object[] | Specification rows of the page, each with name and value. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `drivetrain` | string |  |
-| `mileage_km` | integer |  |
-| `description` | string |  |
-| `price_display` | string |  |
-| `first_registration` | string |  |
+| `drivetrain` | null | Driven wheels, or null when not shown. |
+| `mileage_km` | integer | Mileage in kilometres. |
+| `description` | string | Text written by the seller, with line breaks. |
+| `price_display` | string | Price text as shown on the page. |
+| `first_registration` | string | First registration as year and month. |
 
 ## Autoplius Search API
 
-List used cars on Autoplius from a keyword or a listing URL, with price, year, mileage, and place.
+Search used cars on Autoplius by keyword or results page URL and get each offer with price, year, mileage, fuel, gearbox, town and ad link.
 
 `GET | POST https://api.piloterr.com/v2/autoplius/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -214,7 +214,7 @@ List used cars on Autoplius from a keyword or a listing URL, with price, year, m
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or an Autoplius listing URL. |
+| `query` | string | ✅ | Keyword searched among used cars, or the URL of a results page on autoplius.lt, including page_nr. Up to 500 characters. The URL of a single ad is rejected. |
 
 ### Python example
 
@@ -227,7 +227,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/autoplius/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "toyota",
+        "query": "volvo v90",
     },
     timeout=120,
 )
@@ -268,7 +268,7 @@ type AutopliusSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "toyota",
+  "query": "volvo v90",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/autoplius/search?${params}`, {
@@ -289,7 +289,7 @@ POST https://api.piloterr.com/v2/autoplius/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "toyota"}
+{"query": "volvo v90"}
 ```
 </details>
 
@@ -301,29 +301,46 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "33431326",
-      "url": "https://en.autoplius.lt/ads/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity-33431326.html",
-      "fuel": "Petrol / electricity",
-      "name": "Toyota C-HR",
-      "year": 2018,
-      "image": "https://autoplius-img.dgn.lt/ann_25_429223160/toyota-c-hr-1-8-l-off-road-crossover-2018-gasoline-electricity.jpg",
-      "price": 15800,
-      "engine": "1.8 l., 90 kW",
+      "id": "33061140",
+      "url": "https://en.autoplius.lt/ads/volvo-v90-2-0-l-wagon-2017-diesel-33061140.html",
+      "fuel": "Diesel",
+      "name": "Volvo V90",
+      "year": 2017,
+      "image": "https://autoplius-img.dgn.lt/ann_26_422721780/volvo-v90-2-0-l-wagon-2017-diesel.jpg",
+      "price": 7400,
+      "engine": "2.0 l., 110 kW",
+      "gearbox": "Manual",
+      "location": "Raseiniai",
+      "body_type": "Wagon",
+      "mileage_km": 383000,
+      "image_count": 4,
+      "price_display": "7 400 €",
+      "first_registration": "2017-11"
+    },
+    {
+      "id": "33438794",
+      "url": "https://en.autoplius.lt/ads/volvo-v90-2-0-l-wagon-2017-diesel-33438794.html",
+      "fuel": "Diesel",
+      "name": "Volvo V90",
+      "year": 2017,
+      "image": "https://autoplius-img.dgn.lt/ann_26_429974514/volvo-v90-2-0-l-wagon-2017-diesel.jpg",
+      "price": 10499,
+      "engine": "2.0 l., 110 kW",
       "gearbox": "Automatic",
-      "location": "Vilnius",
-      "body_type": "Off-road / Crossover",
-      "mileage_km": 118000,
-      "image_count": 14,
-      "price_display": "15 800 €",
-      "first_registration": "2018-11"
+      "location": "Marijampolė",
+      "body_type": "Wagon",
+      "mileage_km": 261500,
+      "image_count": 4,
+      "price_display": "10 499 €",
+      "first_registration": "2017-10"
     }
   ],
   "pagination": {
-    "next": "https://en.autoplius.lt/ads/used-cars?page_nr=2",
+    "next": "https://en.autoplius.lt/ads/used-cars?qt=volvo+v90&page_nr=2",
     "page": 1,
     "per_page": 20,
-    "total_pages": 2423,
-    "total_results": 48460
+    "total_pages": 8,
+    "total_results": 141
   }
 }
 ```
@@ -332,7 +349,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Cars of the page: id, name, url, price, price_display, first_registration, year, body_type, fuel, gearbox, engine, mileage_km, location, image and image_count. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].fuel` | string |  |
@@ -348,7 +365,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].image_count` | integer |  |
 | `results[].price_display` | string |  |
 | `results[].first_registration` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next, the URL of the following page. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -382,7 +399,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Autoplius plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Autoplius plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=autoplius-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -398,7 +415,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/autoplius/ad` **100**, `/v2/autoplius/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/autoplius/ad` **100**, `/v2/autoplius/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=autoplius-scraper) for plans.
 
 ### What data does the Autoplius API return?
 
@@ -426,31 +443,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
-- [AutoTrader.ca Scraper API](https://github.com/piloterr/autotraderca-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=autoplius-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autoplius-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autoplius-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autoplius-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Autoplius is a trademark of its respective owner. This repository is not affiliated with or endorsed by Autoplius. Examples are released under the MIT license.</sub>
